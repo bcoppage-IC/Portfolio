@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game Balance and OOAD | Ben Coppage</title>
-<meta name="description" content="How Ben Coppage balanced a team-built multiplayer game with bot simulations and refactored its rules into tested, object-oriented classes.">
-<meta property="og:title" content="Balancing a Multiplayer Game with Simulation and OOAD | Ben Coppage">
-<meta property="og:description" content="Bot simulations, a search of 1,800 level orders, and a 14-step OOAD refactor with 8 test suites.">
+<title>Exit_ProtocoL Case Study | Ben Coppage</title>
+<meta name="description" content="How Ben Coppage balanced Exit_ProtocoL with 1,286,400 simulated games, rebuilt an 844-line prototype into 42 rule classes, and built cloud multiplayer on Base44.">
+<meta property="og:title" content="Exit_ProtocoL: Balancing, Refactoring, and Online Multiplayer | Ben Coppage">
+<meta property="og:description" content="From an 844-line single-file prototype to a 7-level strategy game with 42 rule classes, 32 automated checks, 431 browser checks, and Base44 multiplayer.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://bcoppage-ic.github.io/Portfolio/game-balance.html">
 <meta property="og:image" content="https://bcoppage-ic.github.io/Portfolio/images/og-image.jpg?v=2">
@@ -17,6 +17,181 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<style>
+.case-study { max-width: 860px; margin: 0 auto; }
+.page-title {
+  font-size: clamp(1.9rem, 4vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+.lead {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+  margin: 0 0 2rem;
+  max-width: 66ch;
+}
+.cs-section { margin-top: 3.25rem; }
+.cs-section h2 {
+  font-size: clamp(1.375rem, 2.5vw, 1.65rem);
+  margin: 0 0 1rem;
+}
+.role-list {
+  list-style: none;
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 68ch;
+}
+.role-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.badge {
+  flex: none;
+  margin-top: 0.2rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-solo {
+  color: var(--signal);
+  border: 1px solid var(--signal);
+  background: rgba(23, 162, 149, 0.12);
+}
+.badge-team {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+.credits-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.125rem 1.25rem;
+  margin-top: 1.25rem;
+  max-width: 68ch;
+}
+.credits-box h3 {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.625rem;
+}
+.credits-box ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.credits-box li { margin-bottom: 0.35rem; }
+.credits-box li:last-child { margin-bottom: 0; }
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+.compare-wide { min-width: 640px; }
+.compare-wide td { color: var(--ink-soft); }
+.compare-wide td:last-child { color: var(--ink); }
+.compare-wide tbody tr:last-child th,
+.compare-wide tbody tr:last-child td { border-bottom: 0; }
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem;
+}
+.chart-card h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+.chart-card svg,
+.diagram-figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.diagram-figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+.diagram-figure figcaption {
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.problem-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+.problem-card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+.problem-card p {
+  font-size: 0.9375rem;
+  margin: 0 0 0.625rem;
+  color: var(--ink-soft);
+}
+.problem-card p:last-child {
+  margin-bottom: 0;
+  color: var(--ink);
+}
+.p-lbl {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-right: 0.35rem;
+}
+.p-lbl.res { color: var(--signal); }
+.cs-timeline li {
+  grid-template-columns: 5.5rem 1fr;
+  padding-bottom: 1.35rem;
+}
+@media (max-width: 720px) {
+  .charts-grid,
+  .problem-grid {
+    grid-template-columns: 1fr;
+  }
+  .diagram-figure { padding: 0.875rem; }
+  .role-list li {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -39,70 +214,374 @@
 <main>
 
   <section class="sec reveal">
-    <div class="inner prose">
+    <div class="inner case-study">
       <p class="back"><a href="projects.html#game_balance">&larr; All projects</a></p>
-      <p class="eyebrow">Team Project &middot; i.c.stars Cycle <span class="num">60</span> &middot; <span class="num">2026</span></p>
-      <h2>Balancing a Multiplayer Game with Simulation and OOAD</h2>
-      <p class="byline">Concept and art by Myia Mack. Rules, economy, balance testing, and architecture by Ben Coppage. The game is revealed on November <span class="num">27</span>, so this page covers my methods and results, not the game itself.</p>
+      <p class="eyebrow">Team Project &middot; i.c.stars Cycle <span class="num">60</span> &middot; November to December <span class="num">2026</span></p>
+      <h1 class="page-title">Exit_ProtocoL: Balancing, Refactoring, and Online Multiplayer</h1>
+      <p class="lead">Turning a teammate's <span class="num">844</span>-line prototype into a <span class="num">7</span>-level team strategy game with <span class="num">42</span> rule classes, automated checks, and cloud multiplayer.</p>
 
       <ul class="stats">
-        <li><span class="stat-num">69%</span><span class="stat-label">success rate in bot testing</span></li>
-        <li><span class="stat-num">2.2</span><span class="stat-label">point gap between player types (goal: 1 to 3)</span></li>
-        <li><span class="stat-num">~25</span><span class="stat-label">rule classes after the refactor</span></li>
-        <li><span class="stat-num">8</span><span class="stat-label">test suites run after every step</span></li>
+        <li><span class="stat-num">1,286,400</span><span class="stat-label">simulated games run to balance <span class="num">3</span> player types</span></li>
+        <li><span class="stat-num">42</span><span class="stat-label">rule classes (<span class="num">29</span> written by me)</span></li>
+        <li><span class="stat-num">32 / 32</span><span class="stat-label">automated checks passing before merge</span></li>
+        <li><span class="stat-num">431 / 431</span><span class="stat-label">browser checks passing across <span class="num">41</span> runs</span></li>
       </ul>
 
-      <h3 class="eyebrow group-label">Problem</h3>
-      <p>One of the three player types was winning more often than the others. The rules were also stuck inside one large file mixed with screen code, so they were hard to change or test.</p>
+      <section class="cs-section" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+        <p>Exit_ProtocoL is a <span class="num">7</span>-level browser strategy game built by an i.c.stars Cycle <span class="num">60</span> team. Players pick a hidden work style, manage <span class="num">5</span> stats and a shared backup resource, and try to graduate.</p>
+        <p>Teammate Myia Mack created the game concept, art direction, and the starting prototype. It was playable for Level <span class="num">1</span>, but all rules, art, map layout, and screen controls sat mixed together in one <span class="num">844</span>-line file.</p>
+        <p>The browser code had <span class="num">0</span> JavaScript tests, no save and load, and no way to repeat a test run because it used <span class="num">15</span> unseeded random calls. One of the <span class="num">3</span> player types also won more often than the others, and mixing rules with screens made changes risky and blocked online multiplayer.</p>
+      </section>
 
-      <h3 class="eyebrow group-label">What I did</h3>
-      <ul class="plain">
-        <li>Designed the rules and points economy.</li>
-        <li>Built a Python simulation that plays thousands of bot games.</li>
-        <li>Searched <span class="num">1,800</span> level orders and <span class="num">96</span> rule combinations to find the fairest setup.</li>
-        <li>Refactored the rules into about <span class="num">25</span> classes using OOAD: one job per class, inheritance for player types, and private data.</li>
-        <li>Followed a <span class="num">14</span>-step refactor plan, running <span class="num">8</span> test suites after every step.</li>
-      </ul>
+      <section class="cs-section" aria-labelledby="role-h">
+        <h2 id="role-h">My role</h2>
+        <p>I wrote <span class="num">295</span> of the project's <span class="num">369</span> commits (plus <span class="num">5</span> pull request merges). I directed AI coding agents (Claude Code and Antigravity) one step per session, wrote each prompt, reviewed each result, and approved each merge. Because commit attribution trailers were turned off in the repository, git history does not record AI tool usage; that workflow is from my own account.</p>
 
-      <h3 class="eyebrow group-label">Before and after</h3>
-      <div class="table-wrap">
-        <table class="compare">
-          <thead>
-            <tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Rule code</th><td>Mixed into one file</td><td><span class="num">19</span> rule files, about <span class="num">25</span> classes</td></tr>
-            <tr><th scope="row">Main file</th><td><span class="num">844</span> lines, rules and screens together</td><td><span class="num">568</span> lines, screens only</td></tr>
-            <tr><th scope="row">Tests</th><td>None</td><td><span class="num">8</span> test suites plus a baseline check</td></tr>
-            <tr><th scope="row">Save and load</th><td>None</td><td>Full game state, at any step</td></tr>
-            <tr><th scope="row">Repeat a test run</th><td>Not possible</td><td>Exact, using a fixed random seed</td></tr>
-          </tbody>
-        </table>
-      </div>
+        <ul class="role-list">
+          <li><span class="badge badge-solo">Solo</span><span><strong>Balance simulation and economy:</strong> Designed the rules and points economy, built Monte Carlo simulations in Python, and ran <span class="num">1,286,400</span> simulated games across <span class="num">1,800</span> level orders and <span class="num">96</span> rule combinations before changing code.</span></li>
+          <li><span class="badge badge-solo">Solo</span><span><strong>Rules engine and cleanups:</strong> Rebuilt the <span class="num">844</span>-line prototype in <span class="num">14</span> steps into <span class="num">25</span> rule classes (<span class="num">29</span> of the final <span class="num">42</span> classes), added full save and load and a seeded random number generator, and ran a second <span class="num">14</span>-step cleanup to move all game decisions out of screen code.</span></li>
+          <li><span class="badge badge-solo">Solo</span><span><strong>Automated testing and guards:</strong> Built the fixed-seed baseline check runner (<span class="num">32</span> checks), the headless browser test suite (<span class="num">431</span> checks), and <span class="num">3</span> guard tests that block design regressions.</span></li>
+          <li><span class="badge badge-solo">Solo</span><span><strong>Online multiplayer:</strong> Built the cloud game server on Base44 (<span class="num">1,010</span> lines of server logic plus a <span class="num">53</span>-line entry wrapper) and a <span class="num">555</span>-line thin client proxy so the screens did not need a rewrite.</span></li>
+          <li><span class="badge badge-team">Team</span><span><strong>Full <span class="num">7</span>-level game and integration:</strong> Built Level <span class="num">2</span>, rebuilt a teammate's Level <span class="num">3</span> design in the new class structure, and reviewed, tuned, and merged teammates' levels and audio into one shipped game.</span></li>
+        </ul>
 
-      <h3 class="eyebrow group-label">How it was built</h3>
-      <p>AI-assisted. I designed the rules, the class structure, and the test plan, and wrote the specs. AI coding tools (Claude Code, Antigravity) wrote the code from those specs. I checked every step with tests.</p>
+        <div class="credits-box">
+          <h3>What teammates built</h3>
+          <ul>
+            <li><strong>Myia Mack:</strong> Game concept, art direction, and the original <span class="num">844</span>-line prototype.</li>
+            <li><strong>Hannah Ziegler:</strong> Level <span class="num">1</span> (Fallout Shelter), Levels <span class="num">4</span> to <span class="num">7</span>, and the Level <span class="num">3</span> design (I rebuilt Level <span class="num">3</span>'s code only).</li>
+            <li><strong>KVeeIC:</strong> Music (<span class="num">5</span> tracks), sound effects (<span class="num">9</span> effects), and the audio playback module.</li>
+          </ul>
+        </div>
+      </section>
 
-      <h3 class="eyebrow group-label">Results</h3>
-      <ul class="plain">
-        <li>About <span class="num">69%</span> success rate. In typical play, the three player types are within <span class="num">2.2</span> points of each other, inside the <span class="num">1</span> to <span class="num">3</span> point goal.</li>
-        <li>One <span class="num">844</span>-line file became <span class="num">19</span> rule files with no screen code mixed in.</li>
-        <li>The game can be saved, reloaded, and replayed exactly.</li>
-      </ul>
+      <section class="cs-section" aria-labelledby="approach-h">
+        <h2 id="approach-h">Approach</h2>
+        <p><strong>Balance simulation first.</strong> Before editing game code, I built Monte Carlo simulations (programs that run thousands of random games to measure win rates) in Python. Running <span class="num">1,286,400</span> games across <span class="num">1,800</span> level orders and <span class="num">96</span> rule combinations balanced the <span class="num">3</span> player types. A later JavaScript check of <span class="num">12,000</span> games showed a <span class="num">68.3%</span> typical graduation rate and a <span class="num">2.3</span>-point gap between types, inside the <span class="num">1</span> to <span class="num">3</span> point goal.</p>
+        <p><strong>Step-by-step refactor with a fixed-seed safety check.</strong> Next came a refactor (reorganizing code structure without changing game behavior) into classes (code blueprints that group one job's data and actions). Across <span class="num">14</span> steps, game rules moved into <span class="num">25</span> focused classes with private data and shared base blueprints. After every step, a baseline check (comparing today's exact output against a saved reference) ran with a seeded random number generator (producing the exact same random sequence from a starting seed) to prove nothing shifted.</p>
+        <p><strong>Screen-state cleanup.</strong> A code audit found <span class="num">42</span> places where screen scripts still held game state, timers, or unseeded random calls. Over a second <span class="num">14</span>-step cleanup, all rule timers, scores, and random draws moved into the rules engine, clearing <span class="num">39</span> items cleanly and leaving screens to only draw pages and send player clicks to one front-desk class. All <span class="num">16</span> remaining random calls in screen files are strictly cosmetic.</p>
+        <p><strong>Guard tests.</strong> As teammates and AI agents added Levels <span class="num">4</span> to <span class="num">7</span> and multiplayer, <span class="num">3</span> guard tests (automated checks that scan source code before merge) protected the boundaries. One blocks game state or unmarked randomness in screen code, one keeps browser code and unseeded randomness out of rules, and one blocks class-name checks that break when cloud tools rename classes.</p>
+      </section>
 
-      <h3 class="eyebrow group-label">Known gaps</h3>
-      <ul class="plain">
-        <li>When players spend points strategically, the gap between types grows to about <span class="num">9</span> points.</li>
-        <li>The screen code still assumes one local player. Multiplayer is the next phase.</li>
-      </ul>
+      <section class="cs-section" aria-labelledby="results-h">
+        <h2 id="results-h">Before, after refactor, and now</h2>
+        <div class="table-wrap">
+          <table class="compare compare-wide">
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">Before</th>
+                <th scope="col">After Refactor</th>
+                <th scope="col">Now</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Rule classes</th>
+                <td><span class="num">0</span> (mixed into main script)</td>
+                <td><span class="num">25</span> (<span class="num">19</span> base, <span class="num">6</span> subclasses; <span class="num">385</span> methods)</td>
+                <td><span class="num">42</span> (<span class="num">30</span> base, <span class="num">12</span> subclasses; <span class="num">1,119</span> methods)</td>
+              </tr>
+              <tr>
+                <th scope="row">Rule code</th>
+                <td><span class="num">0</span> files (<span class="num">0</span> lines)</td>
+                <td><span class="num">21</span> JS files (<span class="num">19</span> class files), <span class="num">2,654</span> lines</td>
+                <td><span class="num">37</span> JS files (<span class="num">27</span> class files, <span class="num">8</span> data files), <span class="num">12,025</span> lines</td>
+              </tr>
+              <tr>
+                <th scope="row">Main script</th>
+                <td><span class="num">844</span> lines (<span class="num">1</span> file with rules, art, map, and screens)</td>
+                <td><span class="num">568</span> lines (<span class="num">7</span> screen files, <span class="num">1,390</span> lines total)</td>
+                <td><span class="num">718</span> lines (<span class="num">28</span> screen files, <span class="num">6,023</span> lines total)</td>
+              </tr>
+              <tr>
+                <th scope="row">Automated tests</th>
+                <td><span class="num">0</span> JavaScript tests (Python simulation existed)</td>
+                <td><span class="num">8</span> baseline checks (<span class="num">9</span> JS test files)</td>
+                <td><span class="num">32</span> baseline checks incl. <span class="num">3</span> guards (<span class="num">37</span> JS test files), plus <span class="num">431</span> browser checks</td>
+              </tr>
+              <tr>
+                <th scope="row">Save and load</th>
+                <td>None</td>
+                <td>Full rules state at any step (<span class="num">12</span> classes with save)</td>
+                <td>All <span class="num">7</span> levels and mid-trial (<span class="num">29</span> classes with save; <span class="num">8,271</span> saved actions)</td>
+              </tr>
+              <tr>
+                <th scope="row">Repeatable runs</th>
+                <td>Not possible in browser (<span class="num">15</span> unseeded random calls)</td>
+                <td>Exact in rules via seeded RNG (<span class="num">14</span> screen calls left)</td>
+                <td>Exact everywhere (<span class="num">0</span> gameplay random calls in rules; <span class="num">16</span> of <span class="num">16</span> screen calls cosmetic)</td>
+              </tr>
+              <tr>
+                <th scope="row">Playable scope</th>
+                <td>Level <span class="num">1</span> prototype only; local</td>
+                <td>Level <span class="num">1</span> in browser; local</td>
+                <td>All <span class="num">7</span> levels playable; online multiplayer on Base44</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h3 class="eyebrow group-label">Status</h3>
-      <p>Under team review, not yet merged into the main game.</p>
+      <section class="cs-section" aria-labelledby="charts-h">
+        <h2 id="charts-h">Growth across three snapshots</h2>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Rule classes</h3>
+            <svg viewBox="0 0 260 190" role="img" aria-label="Bar chart of rule classes: Before 0, After Refactor 25, Now 42">
+              <title>Rule classes across three snapshots: Before 0, After Refactor 25, Now 42</title>
+              <line x1="20" y1="148" x2="240" y2="148" stroke="#353E54" stroke-width="1.5"/>
+              <rect x="34" y="146" width="44" height="2" rx="1" fill="#353E54"/>
+              <text x="56" y="138" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">0</text>
+              <text x="56" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">Before</text>
+              <rect x="108" y="86" width="44" height="62" rx="3" fill="#CE7452"/>
+              <text x="130" y="78" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">25</text>
+              <text x="130" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">After</text>
+              <rect x="182" y="44" width="44" height="104" rx="3" fill="#17A295"/>
+              <text x="204" y="36" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">42</text>
+              <text x="204" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">Now</text>
+            </svg>
+          </div>
 
-      <h3 class="eyebrow group-label">Tools</h3>
-      <ul class="tags">
-        <li>Python</li><li>JavaScript</li><li>Node.js</li><li>Git</li><li>Claude Code</li><li>Antigravity</li>
-      </ul>
+          <div class="chart-card">
+            <h3>Automated test checks</h3>
+            <svg viewBox="0 0 260 190" role="img" aria-label="Bar chart of automated baseline test checks: Before 0, After Refactor 8, Now 32">
+              <title>Automated test checks across three snapshots: Before 0, After Refactor 8, Now 32</title>
+              <line x1="20" y1="148" x2="240" y2="148" stroke="#353E54" stroke-width="1.5"/>
+              <rect x="34" y="146" width="44" height="2" rx="1" fill="#353E54"/>
+              <text x="56" y="138" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">0</text>
+              <text x="56" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">Before</text>
+              <rect x="108" y="122" width="44" height="26" rx="3" fill="#CE7452"/>
+              <text x="130" y="114" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">8</text>
+              <text x="130" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">After</text>
+              <rect x="182" y="44" width="44" height="104" rx="3" fill="#17A295"/>
+              <text x="204" y="36" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">32</text>
+              <text x="204" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">Now</text>
+            </svg>
+          </div>
+
+          <div class="chart-card">
+            <h3>Rule code lines</h3>
+            <svg viewBox="0 0 260 190" role="img" aria-label="Bar chart of rule code lines: Before 0, After Refactor 2,654, Now 12,025">
+              <title>Rule code lines across three snapshots: Before 0, After Refactor 2,654, Now 12,025</title>
+              <line x1="20" y1="148" x2="240" y2="148" stroke="#353E54" stroke-width="1.5"/>
+              <rect x="34" y="146" width="44" height="2" rx="1" fill="#353E54"/>
+              <text x="56" y="138" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">0</text>
+              <text x="56" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">Before</text>
+              <rect x="108" y="125" width="44" height="23" rx="3" fill="#CE7452"/>
+              <text x="130" y="117" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">2,654</text>
+              <text x="130" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">After</text>
+              <rect x="182" y="44" width="44" height="104" rx="3" fill="#17A295"/>
+              <text x="204" y="36" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">12,025</text>
+              <text x="204" y="170" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="12">Now</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section" aria-labelledby="arch-h">
+        <h2 id="arch-h">Architecture</h2>
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 680 548" role="img" aria-label="Architecture diagram showing Screens calling Game, Game coordinating the rules classes (Player and its parts, Round, Trial and its level subclasses, Economy, Timer, Attendance, Rng), and the Base44 game server connected to players' browsers">
+            <title>Exit_ProtocoL software and multiplayer architecture</title>
+            <defs>
+              <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1 L9 5 L1 9 z" fill="#CE7452"/>
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1 L9 5 L1 9 z" fill="#17A295"/>
+              </marker>
+            </defs>
+
+            <!-- Layer 1: Screens -->
+            <rect x="170" y="14" width="340" height="54" rx="6" fill="#1A2132" stroke="#353E54" stroke-width="1.5"/>
+            <text x="340" y="37" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="14" font-weight="600">Screens (28 files)</text>
+            <text x="340" y="55" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11.5">Draw pages, send clicks, hold no game state</text>
+
+            <!-- Arrow: Screens -> Game -->
+            <line x1="340" y1="68" x2="340" y2="96" stroke="#CE7452" stroke-width="2" marker-end="url(#arr-rust)"/>
+
+            <!-- Layer 2: Game front desk -->
+            <rect x="140" y="98" width="400" height="54" rx="6" fill="#3A2520" stroke="#CE7452" stroke-width="1.75"/>
+            <text x="340" y="121" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="14" font-weight="700">Game (single front desk)</text>
+            <text x="340" y="139" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="11.5">Enforces step order, timers, save/load, and read views</text>
+
+            <!-- Arrow: Game -> Rules -->
+            <line x1="340" y1="152" x2="340" y2="180" stroke="#17A295" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+            <!-- Layer 3: Rules container -->
+            <rect x="18" y="182" width="644" height="228" rx="8" fill="#1A2132" stroke="#17A295" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="34" y="203" fill="#17A295" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">RULES CLASSES (42 CLASSES, 0 BROWSER CODE)</text>
+
+            <!-- Sub-box: Player + parts -->
+            <rect x="34" y="216" width="194" height="114" rx="6" fill="#232B3E" stroke="#353E54" stroke-width="1.25"/>
+            <text x="131" y="236" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="13" font-weight="600">Player</text>
+            <text x="131" y="253" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Type + owned parts:</text>
+            <text x="131" y="274" text-anchor="middle" fill="#17A295" font-family="JetBrains Mono, monospace" font-size="10.5">Hearts &middot; Attributes</text>
+            <text x="131" y="292" text-anchor="middle" fill="#17A295" font-family="JetBrains Mono, monospace" font-size="10.5">PlayerStatus &middot; Wallet</text>
+            <text x="131" y="310" text-anchor="middle" fill="#17A295" font-family="JetBrains Mono, monospace" font-size="10.5">PathTracker</text>
+
+            <!-- Sub-box: Round -->
+            <rect x="242" y="216" width="160" height="114" rx="6" fill="#232B3E" stroke="#353E54" stroke-width="1.25"/>
+            <text x="322" y="236" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="13" font-weight="600">Round</text>
+            <text x="322" y="258" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Current level</text>
+            <text x="322" y="276" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Step index &amp; logs</text>
+            <text x="322" y="294" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Sabotage, Accusation,</text>
+            <text x="322" y="310" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Gift, and Team actions</text>
+
+            <!-- Sub-box: Trial + level subclasses -->
+            <rect x="416" y="216" width="230" height="114" rx="6" fill="#232B3E" stroke="#353E54" stroke-width="1.25"/>
+            <text x="531" y="236" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="13" font-weight="600">Trial + Level Subclasses</text>
+            <text x="531" y="255" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Base ranking + 7 level trials:</text>
+            <text x="531" y="274" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="10">L1 FalloutShelter &middot; L2 SplitBrief</text>
+            <text x="531" y="292" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="10">L3 Mirror &middot; L4 GeekWeek</text>
+            <text x="531" y="310" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="10">L5 BlindBuild &middot; L6 BugBash &middot; L7 Gauntlet</text>
+
+            <!-- Sub-row: Economy, Timer, Attendance, Rng -->
+            <rect x="34" y="344" width="144" height="50" rx="6" fill="#232B3E" stroke="#353E54" stroke-width="1.25"/>
+            <text x="106" y="366" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Economy</text>
+            <text x="106" y="383" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Costs &amp; point rewards</text>
+
+            <rect x="190" y="344" width="144" height="50" rx="6" fill="#232B3E" stroke="#353E54" stroke-width="1.25"/>
+            <text x="262" y="366" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Timer</text>
+            <text x="262" y="383" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Step deadlines</text>
+
+            <rect x="346" y="344" width="144" height="50" rx="6" fill="#232B3E" stroke="#353E54" stroke-width="1.25"/>
+            <text x="418" y="366" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Attendance</text>
+            <text x="418" y="383" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Idle &amp; check-in rules</text>
+
+            <rect x="502" y="344" width="144" height="50" rx="6" fill="#232B3E" stroke="#353E54" stroke-width="1.25"/>
+            <text x="574" y="366" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Rng</text>
+            <text x="574" y="383" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Seeded random state</text>
+
+            <!-- Arrow: Rules -> Base44 server -->
+            <line x1="168" y1="410" x2="168" y2="450" stroke="#17A295" stroke-width="2" marker-end="url(#arr-teal)"/>
+            <text x="178" y="435" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Shared rules bundle runs on server</text>
+
+            <!-- Layer 4: Base44 server <-> Players' browsers -->
+            <rect x="18" y="454" width="290" height="76" rx="6" fill="#1A2132" stroke="#17A295" stroke-width="1.75"/>
+            <text x="163" y="479" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Base44 Game Server (Actor)</text>
+            <text x="163" y="498" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Holds the one true Game, saves state,</text>
+            <text x="163" y="514" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">runs timers &amp; bots, wakes on alarms</text>
+
+            <!-- Two-way WebSocket arrow -->
+            <line x1="312" y1="484" x2="368" y2="484" stroke="#CE7452" stroke-width="2" marker-end="url(#arr-rust)"/>
+            <line x1="368" y1="502" x2="312" y2="502" stroke="#17A295" stroke-width="2" marker-end="url(#arr-teal)"/>
+            <text x="340" y="474" text-anchor="middle" fill="#E8EAF0" font-family="JetBrains Mono, monospace" font-size="9.5">actions</text>
+            <text x="340" y="520" text-anchor="middle" fill="#17A295" font-family="JetBrains Mono, monospace" font-size="9.5">state</text>
+
+            <rect x="372" y="454" width="290" height="76" rx="6" fill="#1A2132" stroke="#CE7452" stroke-width="1.75"/>
+            <text x="517" y="479" text-anchor="middle" fill="#E8EAF0" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Players' Browsers</text>
+            <text x="517" y="498" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">Connect over WebSockets; thin proxy sends</text>
+            <text x="517" y="514" text-anchor="middle" fill="#A3AABB" font-family="Inter, sans-serif" font-size="11">actions and holds a read-only copy</text>
+          </svg>
+          <figcaption>Screens talk only to Game, which runs the rules classes; online, the Base44 server holds the live game while players' browsers connect over WebSockets.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section" aria-labelledby="mp-h">
+        <h2 id="mp-h">How online multiplayer works</h2>
+        <p><strong>Who holds the game.</strong> Each online room runs inside a Base44 actor (a cloud server object that holds one live room in memory, saves state when idle, and wakes up for timers or player messages). The server runs the exact same rules engine as solo mode, keeps the one true copy of the game, saves full state after every change, and schedules its next wake-up timer so idle rooms sleep without losing progress.</p>
+        <p><strong>What is sent and how everyone sees the same game.</strong> Players sign in with Google and connect over WebSockets (a live two-way browser connection). A thin client proxy (a wrapper that forwards screen calls over the network) sends each player's actions to the server one by one in arrival order, while the server refuses <span class="num">9</span> internal engine methods. After an accepted move, the server broadcasts a numbered snapshot of the full game state (immediately for gameplay actions with a <span class="num">100</span> ms floor, and every <span class="num">500</span> ms for routine ticks). Every browser rebuilds a read-only local copy from that snapshot, so all players see the same game without rewriting the screens.</p>
+        <p><strong>Lobby and bots.</strong> The first player in a room starts a <span class="num">120</span>-second lobby countdown with no host button. Players build their character before time expires, and unfinished characters are auto-finished at start. If fewer than <span class="num">16</span> humans join, hidden bots fill empty seats up to <span class="num">16</span> from a <span class="num">24</span>-name pool, and everyone is dealt into balanced teams (up to <span class="num">33</span> human players across <span class="num">8</span> teams). Disconnected players follow the idle check-in rule so the room keeps moving.</p>
+      </section>
+
+      <section class="cs-section" aria-labelledby="testing-h">
+        <h2 id="testing-h">Testing and quality</h2>
+        <ul class="plain">
+          <li><strong>Baseline and server checks (<span class="num">32</span> of <span class="num">32</span> passing):</strong> Every change runs <span class="num">32</span> automated checks across <span class="num">37</span> test files, including <span class="num">22</span> fixed-seed comparisons that fail immediately if a score, timer, or tie-break changes. This covers <span class="num">21</span> of <span class="num">21</span> server checks and <span class="num">3</span> of <span class="num">3</span> wake-up timer checks.</li>
+          <li><strong>Save and load verification (<span class="num">25</span> of <span class="num">25</span> passing):</strong> Plays <span class="num">20</span> full games while saving and reloading after every single action (<span class="num">8,271</span> saved actions verified), plus <span class="num">87</span> passed-deadline reloads across all <span class="num">15</span> timers, with <span class="num">0</span> gameplay random calls in the rules.</li>
+          <li><strong>Browser screen checks (<span class="num">431</span> of <span class="num">431</span> passing):</strong> A headless browser suite (simulated browser tests that run without opening a window) runs <span class="num">41</span> flows across all <span class="num">7</span> levels, replay timers, map movement, attendance pop-ups, and <span class="num">18</span> of <span class="num">18</span> online-path checks.</li>
+          <li><strong>Guards and scrambled-bundle test (<span class="num">8</span> of <span class="num">8</span> passing):</strong> <span class="num">3</span> static guards enforce the rules-and-screen boundary (including <span class="num">100</span> of <span class="num">100</span> checks in the class-name guard), and the scrambled-bundle test renames all <span class="num">42</span> classes and plays a full <span class="num">7</span>-level game with mid-trial saves to prove cloud bundling cannot break play.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" aria-labelledby="solved-h">
+        <h2 id="solved-h">Problems solved</h2>
+        <div class="problem-grid">
+          <article class="problem-card">
+            <h3>Live server crash from class renaming</h3>
+            <p><span class="p-lbl">Problem</span>When deployed to Base44, the cloud bundler (a build tool that packs code for the server) renamed classes, breaking trial class lookups and crashing the live server queue.</p>
+            <p><span class="p-lbl">Fix</span>Switched trial registration to explicit string names, guarded type checks, and added a <span class="num">100</span>-check static guard plus a test that scrambles all <span class="num">42</span> class names.</p>
+            <p><span class="p-lbl res">Result</span><span class="num">8</span> of <span class="num">8</span> checks pass with all <span class="num">42</span> classes scrambled, proving identical saves across all <span class="num">7</span> levels.</p>
+          </article>
+
+          <article class="problem-card">
+            <h3>Untangling a single-file prototype</h3>
+            <p><span class="p-lbl">Problem</span>Rules, art, map layout, and screen logic were mixed into <span class="num">1</span> <span class="num">844</span>-line file, and early extracted classes took on unrelated jobs with direct bot coupling.</p>
+            <p><span class="p-lbl">Fix</span>Ran a <span class="num">14</span>-step refactor splitting out focused classes, private player parts, and bot lifecycle hooks, checking fixed-seed baselines after every step.</p>
+            <p><span class="p-lbl res">Result</span>Created <span class="num">25</span> rule classes across <span class="num">19</span> class files, cut the main script to <span class="num">568</span> lines, and kept baseline results identical.</p>
+          </article>
+
+          <article class="problem-card">
+            <h3>Stale timers freezing replays</h3>
+            <p><span class="p-lbl">Problem</span>Clicking Replay or Sign Out left an earlier countdown timer running; when it hit zero, it cleared the new game's timer and froze screen transitions.</p>
+            <p><span class="p-lbl">Fix</span>Changed each timer loop to clear only its own handle, stopped active timers on Replay and Sign Out, and built a headless browser test to catch timer regressions.</p>
+            <p><span class="p-lbl res">Result</span>Replay freezes stopped, and that first timer check grew into <span class="num">431</span> browser checks across <span class="num">41</span> runs.</p>
+          </article>
+
+          <article class="problem-card">
+            <h3>Clearing screen-owned game state</h3>
+            <p><span class="p-lbl">Problem</span>An audit found <span class="num">42</span> places where screen scripts still held timers, scores, or unseeded random calls, blocking save/load and server multiplayer.</p>
+            <p><span class="p-lbl">Fix</span>Moved all deadlines, state, and random draws into the rules engine over <span class="num">14</span> steps, then added static guard tests to block new leaks.</p>
+            <p><span class="p-lbl res">Result</span>Cleared <span class="num">39</span> audited items cleanly, leaving <span class="num">0</span> gameplay random calls in rules and <span class="num">16</span> of <span class="num">16</span> screen random calls marked cosmetic.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cs-section" aria-labelledby="timeline-h">
+        <h2 id="timeline-h">Timeline</h2>
+        <ol class="timeline cs-timeline">
+          <li>
+            <span class="yrs">Nov <span class="num">5</span></span>
+            <div><strong>First balance simulation</strong><span class="desc">Built the first Python simulation to test rules and player-type balance.</span></div>
+          </li>
+          <li>
+            <span class="yrs">Nov <span class="num">8</span></span>
+            <div><strong>Starting prototype</strong><span class="desc">Teammate Myia Mack committed the playable Level <span class="num">1</span> single-file prototype (<span class="num">844</span> lines).</span></div>
+          </li>
+          <li>
+            <span class="yrs">Nov <span class="num">12</span></span>
+            <div><strong>Python balance study</strong><span class="desc">Ran <span class="num">1,286,400</span> simulated games across <span class="num">1,800</span> level orders and <span class="num">96</span> rule combinations.</span></div>
+          </li>
+          <li>
+            <span class="yrs">Nov <span class="num">17</span></span>
+            <div><strong><span class="num">14</span>-step refactor merged</strong><span class="desc">Merged <span class="num">25</span> rule classes, full save and load, seeded RNG, and fixed-seed baseline checks.</span></div>
+          </li>
+          <li>
+            <span class="yrs">Nov <span class="num">20</span></span>
+            <div><strong>Levels <span class="num">2</span> and <span class="num">3</span></strong><span class="desc">Built Level <span class="num">2</span> and rebuilt Hannah Ziegler's Level <span class="num">3</span> design into the modular class structure.</span></div>
+          </li>
+          <li>
+            <span class="yrs">Nov <span class="num">24</span></span>
+            <div><strong>Screen-state cleanup</strong><span class="desc">Finished the second <span class="num">14</span>-step cleanup and added the automated screen-rules guard test.</span></div>
+          </li>
+          <li>
+            <span class="yrs">Nov <span class="num">30</span></span>
+            <div><strong>Levels <span class="num">4</span> to <span class="num">7</span> and audio</strong><span class="desc">Integrated Hannah Ziegler's Levels <span class="num">4</span> to <span class="num">7</span>, KVeeIC's audio, dynamic team dealing, and team switching.</span></div>
+          </li>
+          <li>
+            <span class="yrs">Dec <span class="num">2</span></span>
+            <div><strong>Cloud multiplayer and crash fix</strong><span class="desc">Built the Base44 server and client proxy, then traced and fixed the live class-renaming crash.</span></div>
+          </li>
+          <li>
+            <span class="yrs">Dec <span class="num">7</span></span>
+            <div><strong>Level <span class="num">1</span> Fallout Shelter and final tuning</strong><span class="desc">Integrated Hannah Ziegler's Level <span class="num">1</span> replacement, added the class-name guard and <span class="num">42</span>-class scramble test, and set graduation total to <span class="num">23</span>.</span></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="cs-section" aria-labelledby="limits-h">
+        <h2 id="limits-h">What I'd do next and known limits</h2>
+        <ul class="plain">
+          <li><strong>Re-measure balance at graduation total <span class="num">23</span>:</strong> The <span class="num">68.3%</span> graduation rate and <span class="num">2.3</span>-point type gap were measured before lowering the final threshold to <span class="num">23</span>, and strategic point spending still widens the gap between player types.</li>
+          <li><strong>Fix remaining online edge cases:</strong> Harden reconnect and page reload, stop an idle human from letting a bots-only ready check pass, and add room joining from the plain site link.</li>
+          <li><strong>Add parked multiplayer features:</strong> Send per-player filtered snapshots for view privacy instead of full game state, and add shared player walking on the floor map.</li>
+          <li><strong>Verify against live cloud connections:</strong> All automated multiplayer checks currently run locally against simulated server interfaces rather than live Base44 WebSockets, and no live game link is kept.</li>
+        </ul>
+      </section>
+
     </div>
   </section>
 
