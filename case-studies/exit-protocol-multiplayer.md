@@ -114,7 +114,7 @@ All tests run locally in Node or jsdom against mocked Base44 host/SDK shims. No 
   - `e1eb6b2` (2026-12-02, Ben Coppage): Level 1 SOP submission/timeout was changed to per-team (later replaced by Level 1 Fallout Shelter with one floor per team in `696c514` and online actor wiring in `e50caaa`, 2026-12-06, Kimi).
   - `f43a1ba` (2026-12-07, Kimi): Level 3 Mirror Setup changed so all Setup teammates run all 5 steps in parallel instead of waiting sequentially.
   - `60f8565` (2026-12-07, Ben Coppage): Level 7 Gauntlet timer extended from 8:30 (510 s) to 10:00 (600 s); graduation total lowered from 26 (set Dec 1 in `35bc5fe`) to 24.
-  - `20b868b` (2026-12-07, Ben Coppage): Graduation total lowered from 24 to 23. `CLAUDE.md:256` states: `"Graduation total 23: type gap not re-measured."` The last committed `Tests/baseline/check_balance.txt` dates from 2026-11-20 (`fe80f93`).
+  - `20b868b` (2026-12-07, Ben Coppage): Graduation total lowered from 24 to **23** (`const GRAD_TOTAL = 23` in `rules/PathTracker.js:4`, matching `CLAUDE.md:169, 197, 256`). `CLAUDE.md:256` states: `"Graduation total 23: type gap not re-measured."` The last committed `Tests/baseline/check_balance.txt` dates from 2026-11-20 (`fe80f93`).
 
 ## Known bugs and parked items for multiplayer
 
@@ -246,6 +246,7 @@ All commits verified on `origin/base44-setup` (tip `20b868b`) and `origin/main`.
 | `Tests/check_team_count.js` assertions | 18 passed, 0 failed | `node Tests/check_team_count.js` |
 | `Tests/check_team_switch.js` assertions | 14 passed, 0 failed | `node Tests/check_team_switch.js` |
 | Online-path jsdom checks in `Tests/check_screens.js` | 18 checks across 4 runs (runs 35, 36, 38, 41) out of 431 total | Node AST/regex count on `git show 20b868b:Tests/check_screens.js` |
+| NOW Graduation Total (`GRAD_TOTAL`) | 23 (`GRAD_MIN = 2`) | `rules/PathTracker.js:4, 76`, `rules/Player.js:19, 298`, commit `20b868b`, `CLAUDE.md:169, 197, 256` |
 
 ---
 
