@@ -1,29 +1,67 @@
 # Exit_ProtocoL Engineering Fact Report
 
-## 0. Executive Brief (Portfolio and Resume Ready)
+## 0. Chrome Brief (paste-ready)
 
-### Project Descriptions
+Paste-ready text is below. It has no commit hashes, file paths, or code names on purpose. Proof for every number is in the Metrics bank (section 13).
 
-- **Short (167 chars, limit 300):** Scaled Exit_ProtocoL, a 7-level strategy game, from Myia Mack's 844-line prototype into a tested 42-class JavaScript rules engine and Base44 WebSocket multiplayer app.
-- **Medium (791 chars, limit 1,000):** Exit_ProtocoL is a 7-level browser strategy game for i.c.stars Cycle 60, starting from Myia Mack's 844-line prototype (Nov 8, 2026). I designed the core rules and economy, ran 1,286,400 Python simulations across 3 roles, and refactored the prototype across 14 steps into ES-module classes with seeded RNG, JSON save/load, and 3 static guards. With teammates Hannah Ziegler (Levels 4 to 7 and Level 1 Fallout Shelter via Kimi) and KVeeIC (audio), the app reached 42 rule classes, 32 baseline checks, and 431 browser checks. For multiplayer, I built a server-authoritative Base44 WebSocket actor (1,010-line GameServer, 53-line GameActor) and a 555-line Proxy client (net-client.js), verified by 21 actor checks, 18 online jsdom checks, and 8 scrambled-bundle checks across 42 renamed classes.
-- **Long (1,579 chars, limit 2,000):** Exit_ProtocoL is a 7-level browser strategy game for i.c.stars Cycle 60 where players choose a hidden role (Cooperative, Independent, or Contrarian) and manage 5 attributes, hearts, gifts, accusations, sabotage, and team switches to reach Graduation Total 23 or a secret path. Teammate Myia Mack created the concept, art, and original 844-line prototype (b3bf137, Nov 8, 2026). Before refactoring, I wrote Python Monte Carlo simulations (performance_review Nov 5; Tests/v2_balance Nov 12) testing 1,800 level orders, 96 rule combinations, and 1,286,400 games toward a 1 to 3 point role gap. I ran a 14-step OOAD refactor (5ae8a3c to 82c3cc2) moving rules out of game.js (844 to 568 lines) into 19 class files (25 classes) with seeded RNG, full JSON save/load (8,271 saves verified), and fixed-seed baselines, followed by a 14-step screen-state cleanup and 3 static guards. I built Level 2 Split Brief, rebuilt Hannah Ziegler's Level 3 Mirror in OOAD, and merged Levels 4 to 7 and Level 1 Fallout Shelter ([Team, Hannah Ziegler] via Kimi) plus KVeeIC's audio. For online play, I built a server-authoritative Base44 WebSocket actor (GameServer 1,010 lines, GameActor 53 lines) with storage persistence, 120-second lobbies, and scheduled wakes (Game.nextWakeAt), plus a 555-line Proxy mirror (net-client.js) and a scrambled-bundle test (42 renamed classes) after fixing live bundler crash 52c7bcc. Per Ben (not provable from git), I directed AI coding agents (Claude Code and Antigravity) one step per session using a separate planning chat, CLAUDE.md, step plans, and guard checks.
+**Project:** Exit_ProtocoL, team strategy game, i.c.stars Cycle 60, November to December 2026
 
-### Resume Highlights
+### Project description, short (limit 300 characters)
+Exit_ProtocoL is a 7-level team strategy game. I turned a teammate's 844-line prototype into a tested rules engine with 42 classes (29 written by me) and built its online multiplayer server.
 
-- **[Solo]** Accomplished balancing a 3-role asymmetric economy before refactoring, measured by 1,286,400 Python games across 1,800 level orders and 96 rule combinations in `Tests/v2_balance` (plus 24,000 games/run in `performance_review`) and 12,000 JS games in `check_balance.js` reaching 68.3% graduation and a 2.3-point type gap (1 to 3 goal), by building seeded Monte Carlo simulators (`be0181d`, `49682d1`, `e77504b`).
-- **[Solo]** Accomplished refactoring Myia Mack's 844-line prototype (`b3bf137`) into an OOAD rules engine, measured by 25 classes in 19 class files (2,654 lines), shrinking `game.js` to 568 lines (later 29 Ben-authored classes in 25 `rules/` files), by running a 14-step refactor (`5ae8a3c` to `82c3cc2`) with baseline checks after each step.
-- **[Solo]** Accomplished shipping server-authoritative WebSocket multiplayer without rewriting screens, measured by 1,881 authored runtime/tooling lines (`GameServer` 1,010, `GameActor` 53, `net-client.js` 555), 21/21 actor checks, 18 online jsdom checks, and 8/8 scrambled-bundle checks across 42 renamed classes (fixing `52c7bcc`), by building a Base44 actor with storage persistence and `Game.nextWakeAt()` wakes plus a `Proxy` mirror (`10b30f1`, `eccf8c4`, `3e3f7a7`, `7474fc7`, `0c029e6`).
-- **[Solo]** Accomplished deterministic save/load and regression testing across 7 levels, measured by 32/32 `npm test` checks (19.44 s), 431/431 jsdom checks, 8,271 action saves plus 87 deadline saves (`check_save.js`), and 0 gameplay `Math.random()` calls in `rules/`, by adding `Game.toJSON`/`fromJSON`, saveable `Rng`, screen-state cleanup, and 3 guards (`62cfb5a`, `86342f7`, `f08ef18`).
-- **[Solo]** Accomplished AI agent orchestration across 295 commits (per Ben, not provable from git; 0 AI `Co-Authored-By` trailers after `44ff074`), measured by 16 docs, 3 static guards, and 32/32 baseline gates, by writing `CLAUDE.md` (256 lines) and step plans (`docs/archive/refactor-progress.md`, `docs/screen-state-plan.md`), settling rules in a planning chat, prompting Claude Code and Antigravity one step per session, reviewing outputs, and approving merges.
-- **[Team]** Accomplished scaling Exit_ProtocoL to 7 levels and audio across 369 commits, measured by 42 rule classes (1,119 methods) and 28 screen files (6,023 lines), by building Level 2 and rebuilding Level 3 (`76e826b`, `fe80f93`), integrating Levels 4 to 7 and Level 1 Fallout Shelter ([Team, Hannah Ziegler] via Kimi), and porting KVeeIC's 14 audio files and `sound.js` (`459423b`).
+### Project description, medium (limit 1,000 characters)
+Exit_ProtocoL is a 7-level browser strategy game built by an i.c.stars team. I started from a teammate's 844-line prototype. Before changing code, I tested the game's balance with 1,286,400 simulated games. I then rebuilt the prototype in 14 steps into separate rule classes, with save and load and exact, repeatable test runs. Later I built the online multiplayer: a cloud game server that holds the one true copy of each game, plus a thin client so the screens did not need a rewrite. I directed AI coding agents one step per session and reviewed every result. All 32 automated checks and 431 browser checks pass.
 
-### Core Skills
+### Project description, long (limit 2,000 characters)
+Exit_ProtocoL is a 7-level browser strategy game built by an i.c.stars Cycle 60 team. Players pick a hidden work style, manage five stats and a shared resource, and try to graduate. A teammate created the concept, the art, and an 844-line prototype that mixed rules and screens in one file.
 
-- **OOAD and Refactoring [Solo]:** 29 of 42 rule classes, private `#` composition, `Trial.register` factory, 14-step refactor and screen-state cleanup.
-- **Testing and Guards [Solo]:** 27 `Tests/check_*.js` suites, `tools/baseline.js`, 431 jsdom checks, 3 guards (`check_screen_rules`, `check_rules_guard`, `check_rules_class_guard`), `check_bundle_scramble.js`.
-- **Multiplayer and Cloud [Solo]:** Base44 Actors WebSocket server (`GameActor`, `GameServer`), `Proxy` client (`net-client.js`), Google OAuth redirect, Node build tools.
-- **Simulation and Balance [Solo]:** 1,286,400 Python games (`Tests/v2_balance`) plus 12,000 JS games (`check_balance.js`) targeting a 1 to 3 point role gap.
-- **AI Agent Orchestration [Solo]:** Per Ben (not provable from git), directed Claude Code and Antigravity one step per session with a planning chat; evidenced by `CLAUDE.md`, `docs/archive/refactor-progress.md`, `docs/screen-state-plan.md`, and 3 guard tests.
+My work started with the numbers. I built Monte Carlo simulations in Python and ran 1,286,400 games across 1,800 level orders and 96 rule combinations to balance three player types. A later check of 12,000 games showed a 2.3-point gap between types, inside the 1 to 3 point goal.
+
+I then rebuilt the prototype in 14 steps. Rules moved into 25 classes, and the main file dropped from 844 to 568 lines. An automated safety check ran after every step. I added full save and load (8,271 saved game actions verified) and a seeded random number generator, so any test run repeats exactly. A second 14-step cleanup moved all game decisions out of the screen code, and 3 guard tests now block code that breaks that rule.
+
+I built Level 2, rebuilt a teammate's Level 3 design in the new structure, and brought teammates' levels and audio into the game. For online play I built a cloud game server on Base44 that holds each game and sends every player the same state, plus a thin client so the screens did not need a rewrite. When a build tool renamed classes and crashed the live server, I traced the cause, fixed it, and added a test that plays a full game with all 42 class names scrambled.
+
+I wrote 295 of the project's 369 commits by directing AI coding agents (Claude Code and Antigravity) one step per session. I wrote each prompt, reviewed each result, and approved each merge.
+
+### Resume bullets (strongest first)
+1. [Solo] Accomplished a balanced three-player-type game economy, measured by 1,286,400 simulated games across 1,800 level orders and 96 rule combinations and a 2.3-point gap between types against a 1 to 3 point goal, by building Monte Carlo simulations in Python before refactoring the code.
+2. [Solo] Accomplished a modular rules engine from a teammate's 844-line prototype, measured by 25 classes in 19 files and a main file cut to 568 lines, by running a 14-step refactor with an automated safety check after every step.
+3. [Solo] Accomplished online multiplayer without rewriting the game screens, measured by 21 of 21 server checks and 18 of 18 online checks passing, by building a cloud game server on Base44 and a thin client that forwards each player's actions to it.
+4. [Solo] Accomplished exact, repeatable game runs, measured by 8,271 saved and restored game actions and zero unseeded random calls in the rules, by adding full save and load and a seeded random number generator.
+5. [Solo] Accomplished a safety net for a growing team codebase, measured by 32 of 32 automated checks and 431 of 431 browser checks passing, by building regression tests and 3 guard tests that block code that breaks the design.
+6. [Solo] Accomplished a fix for a live server crash, measured by 8 of 8 checks passing on a build with all 42 class names scrambled, by tracing the crash to a build tool that renamed classes and adding a test that plays a full game on the scrambled build.
+7. [Solo] Accomplished 295 of a 369-commit team project, measured by every change passing the automated checks before merge, by directing AI coding agents (Claude Code and Antigravity) one step per session, writing each prompt, reviewing each result, and approving each merge.
+8. [Team] Accomplished a complete 7-level game with audio, measured by 42 rule classes (29 written by me) and 28 screen files, by building Level 2, rebuilding a teammate's Level 3 design in the new structure, and integrating teammates' levels and audio.
+
+### How this fits each target role
+- Management consulting: I took a fast-moving team project, settled the rules in writing before building, broke the work into small checked steps, and used simulation data to choose between options.
+- Consultative sales: I explained technical trade-offs to teammates in plain language, wrote rule changes up for team review, and coordinated teammates and AI agents toward one shipped product.
+- Business analysis: I turned a prototype into a single written source of truth for the rules, modeled what the game must save, and tested decisions with 1,286,400 simulated games before building them.
+
+### Skills (LinkedIn names)
+- Object-Oriented Design: rebuilt the prototype into 25 rule classes.
+- Refactoring: two 14-step cleanups with a safety check after each step.
+- Software Testing: 32 automated checks and 431 browser checks.
+- Regression Testing: fixed-seed baselines catch any change in results.
+- JavaScript: the rules engine, server, and client.
+- Python: the balance simulations.
+- Monte Carlo Simulation: 1,286,400 simulated games.
+- Data Analysis: balance gaps measured and tuned across player types.
+- Game Design: player types, economy, and level rules.
+- WebSockets: real-time link between players and the game server.
+- Cloud Deployment: game server and site deployed on Base44.
+- Git: 295 commits, branches, and pull requests.
+- Technical Documentation: the rules file and step plans agents work from.
+- AI-Assisted Development: directed Claude Code and Antigravity one step per session.
+- Project Management: step plans, checks, and team merges under deadline.
+
+### Do not claim
+- The game concept, art, and original prototype (Myia Mack).
+- Level 1 Fallout Shelter, Levels 4 to 7, and the Level 3 design (Hannah Ziegler). Ben rebuilt Level 3's code only.
+- The music and sound effects (KVeeIC).
+- Parked or unfinished items: per-player view privacy, shared walking, reconnect handling.
+- A live game link. None is kept.
+- AI agent use comes from Ben's own account. Git does not record it.
 
 ---
 
@@ -556,7 +594,8 @@ Every number used in this report is listed below with its exact source.
 | `base44/config.jsonc` lines | 7 | `count.js` |
 | `net-client.js` / `net-config.js` lines | 555 / 6 | `count.js` |
 | `tools/build-actor.js` / `tools/build-site.js` lines | 15 / 107 | `count.js` |
-| Authored multiplayer runtime/config/build/doc lines (10 files, excl. bundle) | 1,881 | Sum of newline counts across `base44/config.jsonc` (7), `entry.ts` (53), `server.js` (1,010), `net-client.js` (555), `net-config.js` (6), `online-state-sig.js` (52), `ReadyCheck.js` (25), `build-actor.js` (15), `build-site.js` (107), `docs/net-protocol.md` (51) |
+| Core multiplayer server + client proxy lines (3 files, Ben solo) | 1,618 | `base44/actors/game/server.js` (1,010) + `base44/actors/game/entry.ts` (53) + `net-client.js` (555) |
+| Authored multiplayer runtime/config/build/doc lines (10 files, excl. bundle) | 1,881 (1,618 core + 263 supporting; 1,804 Ben-only) | Core 3 files (1,618) + 7 supporting files (263): `base44/config.jsonc` (7), `net-config.js` (6), `tools/build-actor.js` (15), `tools/build-site.js` (107), `docs/net-protocol.md` (51), plus Kimi (`[Team, Hannah Ziegler]`): `online-state-sig.js` (52) and `rules/ReadyCheck.js` (25, ported by Ben) |
 | Multiplayer test files total lines (6 files) | 3,107 | Sum of newline counts across `check_actor.js` (921), `check_next_wake.js` (219), `check_bundle_scramble.js` (1,318), `check_rules_class_guard.js` (260), `check_team_count.js` (181), `check_team_switch.js` (208) |
 | `REFUSED_METHODS` in `server.js` | 9 | `read_file` on `base44/actors/game/server.js` lines 15-25 |
 | `net-client.js` `READ_METHODS` / `DROPPED_METHODS` | 52 / 34 | Node regex count on `git show 20b868b:net-client.js` |
